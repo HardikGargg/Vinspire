@@ -1,0 +1,212 @@
+.vs-prof__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: var(--s-5);
+  padding-block: var(--s-6) var(--s-8);
+}
+
+.vs-prof__col {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.vs-prof__id {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.vs-prof__avatar {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-family: var(--f-display);
+  font-weight: 750;
+  font-size: 1.4rem;
+  letter-spacing: 0.01em;
+}
+
+/* --- Completion breakdown ----------------------------------------------- */
+
+.vs-prof__fields {
+  display: grid;
+  margin-top: var(--s-5);
+}
+
+.vs-prof__field {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-3);
+  padding-block: var(--s-3);
+  border-top: var(--border);
+  font-size: var(--t-sm);
+}
+
+.vs-prof__field:first-child {
+  border-top: 0;
+}
+
+.vs-prof__mark {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--c-slate-2);
+}
+
+.vs-prof__mark--on {
+  background: var(--c-you);
+  border-color: var(--c-you);
+}
+
+.vs-prof__field--off {
+  color: var(--c-muted);
+}
+
+.vs-prof__weight {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.08em;
+  color: var(--c-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Editing ------------------------------------------------------------ */
+
+.vs-form {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.vs-form__group {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.vs-form__label {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.vs-form__help {
+  font-size: var(--t-xs);
+  color: var(--c-muted);
+}
+
+.vs-form__input,
+.vs-form__area,
+.vs-form__select {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--c-slate-2);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+  font-family: var(--f-body);
+  font-size: var(--t-sm);
+  transition: border-color var(--d-fast) var(--ease);
+}
+
+.vs-form__input:focus,
+.vs-form__area:focus,
+.vs-form__select:focus {
+  border-color: var(--c-ink);
+  outline: none;
+}
+
+.vs-form__area {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.vs-form__count {
+  justify-self: end;
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  color: var(--c-muted);
+}
+
+/* --- Certificate -------------------------------------------------------- */
+
+.vs-prof__cert {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+
+.vs-prof__cert-step {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-3);
+  font-size: var(--t-sm);
+  line-height: 1.4;
+}
+
+.vs-prof__cert-step::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  margin-top: 0.4em;
+  border-radius: 50%;
+  border: 2px solid var(--c-slate-2);
+}
+
+.vs-prof__cert-step--done::before {
+  background: var(--c-good);
+  border-color: var(--c-good);
+}
+
+.vs-prof__cert-step--off {
+  color: var(--c-muted);
+}
+
+.vs-prof__facts {
+  display: grid;
+  gap: 0;
+}
+
+.vs-prof__fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-block: var(--s-3);
+  border-top: var(--border);
+  font-size: var(--t-sm);
+}
+
+.vs-prof__fact:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.vs-prof__fact dt {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.vs-prof__fact dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+}
+
+@media (max-width: 1040px) {
+  .vs-prof__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

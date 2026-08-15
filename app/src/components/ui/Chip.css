@@ -1,0 +1,75 @@
+.vs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  padding: 0.22rem 0.6rem;
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.vs-chip--neutral {
+  background: var(--c-paper);
+  border-color: var(--c-slate);
+  color: var(--c-muted);
+}
+
+.vs-chip--you {
+  background: var(--c-you-wash);
+  border-color: var(--c-you);
+  color: #7a4d00;
+}
+
+.vs-chip--cohort {
+  background: var(--c-cohort-wash);
+  border-color: var(--c-cohort);
+  color: var(--c-cohort);
+}
+
+.vs-chip--good {
+  background: var(--c-good-wash);
+  border-color: #a9dcc6;
+  color: var(--c-good);
+}
+
+.vs-chip--on-ink {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--c-ink-3);
+  color: var(--c-muted-on-ink);
+}
+
+.vs-chip--live {
+  background: var(--c-you);
+  border-color: var(--c-you);
+  color: var(--c-ink);
+}
+
+.vs-chip__dot {
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.vs-chip--live .vs-chip__dot {
+  animation: vs-chip-pulse 1.8s var(--ease) infinite;
+}
+
+@keyframes vs-chip-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}

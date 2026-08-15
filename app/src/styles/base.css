@@ -1,0 +1,206 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-family: var(--f-body);
+  font-size: var(--t-base);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--c-slate-2);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-you);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+::selection {
+  background: var(--c-you);
+  color: var(--c-ink);
+}
+
+/* --- Shared type primitives ------------------------------------------- */
+
+.vs-display {
+  font-family: var(--f-display);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.vs-display--hero {
+  font-size: var(--t-hero);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.vs-display--xl {
+  font-size: var(--t-xl);
+}
+
+.vs-display--lg {
+  font-size: var(--t-lg);
+}
+
+.vs-display--md {
+  font-size: var(--t-md);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.vs-eyebrow {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.vs-eyebrow--on-ink {
+  color: var(--c-muted-on-ink);
+}
+
+.vs-eyebrow--you {
+  color: var(--c-you);
+}
+
+.vs-mono {
+  font-family: var(--f-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.vs-lede {
+  max-width: var(--measure);
+  font-size: var(--t-md);
+  line-height: 1.5;
+  color: var(--c-muted);
+}
+
+.vs-quiet {
+  color: var(--c-muted);
+}
+
+/* --- Layout primitives -------------------------------------------------- */
+
+.vs-width {
+  width: 100%;
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding-inline: var(--shell-pad);
+}
+
+.vs-stack > * + * {
+  margin-top: var(--s-4);
+}
+
+.vs-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Entrance ----------------------------------------------------------- */
+
+@keyframes vs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.vs-rise {
+  animation: vs-rise var(--d-med) var(--ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vs-rise {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,86 @@
+:root {
+  /* --- Colour -----------------------------------------------------------
+     Two signals carry meaning everywhere in this product:
+     --c-you    is always the learner
+     --c-cohort is always the group
+     Nothing else may use these two hues. */
+  --c-ink: #16141f;
+  --c-ink-2: #221f2e;
+  --c-ink-3: #322e42;
+  --c-paper: #f6f4fa;
+  --c-surface: #ffffff;
+  --c-slate: #e3e0ec;
+  --c-slate-2: #cfcbdd;
+  --c-muted: #6b6779;
+  --c-muted-on-ink: #9a94ad;
+
+  --c-cohort: #2b36d9;
+  --c-cohort-lift: #4b56f0;
+  --c-cohort-wash: #e8e9fc;
+
+  --c-you: #ffb020;
+  --c-you-lift: #ffc554;
+  --c-you-wash: #fff3dd;
+
+  --c-good: #1c8a5b;
+  --c-good-wash: #e2f4ec;
+
+  /* --- Type -------------------------------------------------------------
+     Schibsted Grotesk is a plain grotesque held at heavy weights and normal
+     width; Public Sans stays out of the way; Plex Mono is reserved for real
+     data only. */
+  --f-display: 'Schibsted Grotesk', system-ui, sans-serif;
+  --f-body: 'Public Sans', system-ui, -apple-system, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  --t-hero: clamp(2.5rem, 5.2vw, 4.5rem);
+  --t-xl: clamp(2rem, 3.6vw, 3rem);
+  --t-lg: clamp(1.5rem, 2.4vw, 2rem);
+  --t-md: 1.25rem;
+  --t-base: 1rem;
+  --t-sm: 0.875rem;
+  --t-xs: 0.8125rem;
+  --t-micro: 0.6875rem;
+
+  /* --- Space ------------------------------------------------------------ */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+
+  --measure: 62ch;
+  --shell-max: 1240px;
+  --shell-pad: clamp(1.25rem, 4vw, 3rem);
+
+  /* --- Form ------------------------------------------------------------- */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+
+  --border: 1px solid var(--c-slate);
+  --border-ink: 1px solid var(--c-ink-3);
+
+  --lift-1: 0 1px 2px rgba(22, 20, 31, 0.05);
+  --lift-2: 0 6px 20px -8px rgba(22, 20, 31, 0.22);
+
+  /* --- Motion ----------------------------------------------------------- */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.34, 1.4, 0.5, 1);
+  --d-fast: 140ms;
+  --d-med: 320ms;
+  --d-slow: 900ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-fast: 0ms;
+    --d-med: 0ms;
+    --d-slow: 0ms;
+  }
+}

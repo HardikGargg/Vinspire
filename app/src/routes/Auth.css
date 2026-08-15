@@ -1,0 +1,484 @@
+/* Shared ink-field layout for the pre-enrollment sequence:
+   sign in -> profile build -> course preview. */
+
+.vs-auth {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.vs-auth__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-5) var(--shell-pad);
+  border-bottom: var(--border-ink);
+}
+
+.vs-auth__body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: var(--s-8);
+  width: 100%;
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding: var(--s-8) var(--shell-pad) var(--s-7);
+}
+
+.vs-auth__foot {
+  padding: var(--s-4) var(--shell-pad) var(--s-5);
+  border-top: var(--border-ink);
+}
+
+.vs-auth__institutions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-5);
+  max-width: var(--shell-max);
+  margin-inline: auto;
+}
+
+/* --- Left column: the pitch -------------------------------------------- */
+
+.vs-auth__hero {
+  max-width: 17ch;
+  margin-top: var(--s-4);
+  color: var(--c-paper);
+}
+
+.vs-auth__hero em {
+  font-style: normal;
+  color: var(--c-you);
+}
+
+.vs-auth__lede {
+  max-width: 46ch;
+  margin-top: var(--s-5);
+  font-size: var(--t-md);
+  line-height: 1.5;
+  color: var(--c-muted-on-ink);
+}
+
+/* A dormant Pace Line: the shape of the commitment, before you are on it. */
+
+.vs-auth__runway {
+  position: relative;
+  height: 20px;
+  margin: var(--s-8) 26px var(--s-6);
+}
+
+.vs-auth__runway-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--c-ink-3);
+  transform-origin: left center;
+  animation: vs-auth-draw 900ms var(--ease) 200ms both;
+}
+
+@keyframes vs-auth-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.vs-auth__runway-node {
+  position: absolute;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  border: 2px solid var(--c-ink-3);
+  background: var(--c-ink);
+  animation: vs-auth-pop 300ms var(--ease-snap) calc(700ms + var(--i) * 40ms) both;
+}
+
+.vs-auth__runway-node:last-of-type {
+  border-color: var(--c-you);
+}
+
+@keyframes vs-auth-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.vs-auth__runway-cap {
+  position: absolute;
+  top: 24px;
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.12em;
+  color: #56516a;
+}
+
+.vs-auth__runway-cap--start {
+  left: 0;
+  transform: translateX(-50%);
+}
+
+.vs-auth__runway-cap--end {
+  right: 0;
+  transform: translateX(50%);
+  color: var(--c-you);
+}
+
+.vs-auth__stats {
+  display: flex;
+  gap: var(--s-6);
+  margin-top: var(--s-7);
+  padding-top: var(--s-5);
+  border-top: var(--border-ink);
+}
+
+.vs-auth__stat-value {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 750;
+  font-size: var(--t-lg);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.vs-auth__stat-label {
+  display: block;
+  margin-top: var(--s-2);
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-muted-on-ink);
+}
+
+/* --- Right column: the form -------------------------------------------- */
+
+.vs-auth__card {
+  background: var(--c-ink-2);
+  border: var(--border-ink);
+  border-radius: var(--r-lg);
+  padding: var(--s-6);
+}
+
+.vs-auth__card-title {
+  margin-top: var(--s-2);
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: var(--t-lg);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.vs-auth__field {
+  margin-top: var(--s-5);
+}
+
+.vs-auth__label {
+  display: block;
+  margin-bottom: var(--s-2);
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-muted-on-ink);
+}
+
+.vs-auth__input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--c-ink-3);
+  border-radius: var(--r-sm);
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-family: var(--f-mono);
+  font-size: 1.05rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: border-color var(--d-fast) var(--ease);
+}
+
+.vs-auth__input::placeholder {
+  color: #4a465a;
+  letter-spacing: 0.18em;
+}
+
+.vs-auth__input:focus {
+  border-color: var(--c-you);
+  outline: none;
+}
+
+.vs-auth__input--valid {
+  border-color: var(--c-good);
+}
+
+.vs-auth__input--error {
+  border-color: #d9534b;
+}
+
+.vs-auth__hint {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+  min-height: 1.4rem;
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.06em;
+  color: var(--c-muted-on-ink);
+}
+
+.vs-auth__hint--ok {
+  color: #6fd3a6;
+}
+
+.vs-auth__hint--error {
+  color: #ff8b83;
+}
+
+.vs-auth__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin: var(--s-5) 0;
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #56516a;
+}
+
+.vs-auth__divider::before,
+.vs-auth__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--c-ink-3);
+}
+
+.vs-auth__google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+  color: #1f1f1f;
+  font-family: var(--f-body);
+  font-size: var(--t-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--d-fast) var(--ease),
+    opacity var(--d-fast) var(--ease);
+}
+
+.vs-auth__google:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.vs-auth__google:not(:disabled):hover {
+  background: #eceaf3;
+}
+
+.vs-auth__demo {
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: var(--border-ink);
+}
+
+.vs-auth__codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+.vs-auth__code {
+  padding: 0.3rem 0.6rem;
+  border: 1px dashed var(--c-ink-3);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--c-muted-on-ink);
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition:
+    color var(--d-fast) var(--ease),
+    border-color var(--d-fast) var(--ease);
+}
+
+.vs-auth__code:hover {
+  color: var(--c-you);
+  border-color: var(--c-you);
+}
+
+/* --- Onboarding --------------------------------------------------------- */
+
+.vs-auth__body--single {
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
+  align-items: start;
+  padding-top: var(--s-7);
+}
+
+.vs-onb__steps {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.vs-onb__tick {
+  width: 34px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--c-ink-3);
+  transition: background-color var(--d-med) var(--ease);
+}
+
+.vs-onb__tick--on {
+  background: var(--c-you);
+}
+
+.vs-onb__question {
+  margin-top: var(--s-4);
+  color: var(--c-paper);
+}
+
+.vs-onb__why {
+  margin-top: var(--s-3);
+  max-width: 52ch;
+  color: var(--c-muted-on-ink);
+}
+
+.vs-onb__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+}
+
+.vs-onb__option {
+  display: block;
+  position: relative;
+  padding: var(--s-4);
+  border: 1px solid var(--c-ink-3);
+  border-radius: var(--r-md);
+  background: var(--c-ink-2);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--d-fast) var(--ease),
+    background-color var(--d-fast) var(--ease),
+    transform var(--d-fast) var(--ease);
+}
+
+.vs-onb__option:hover {
+  border-color: #4c4761;
+  transform: translateY(-2px);
+}
+
+.vs-onb__option:has(input:checked) {
+  border-color: var(--c-you);
+  background: rgba(255, 176, 32, 0.09);
+}
+
+.vs-onb__option:has(input:focus-visible) {
+  outline: 2px solid var(--c-you);
+  outline-offset: 3px;
+}
+
+.vs-onb__option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vs-onb__option-label {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 650;
+  font-size: var(--t-md);
+  line-height: 1.15;
+  color: var(--c-paper);
+}
+
+.vs-onb__option-detail {
+  display: block;
+  margin-top: var(--s-2);
+  font-size: var(--t-sm);
+  color: var(--c-muted-on-ink);
+}
+
+.vs-onb__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-top: var(--s-6);
+  padding-top: var(--s-5);
+  border-top: var(--border-ink);
+}
+
+/* --- Narrow ------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .vs-auth__body {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--s-6);
+    padding-top: var(--s-6);
+  }
+
+  .vs-auth__hero {
+    max-width: 100%;
+  }
+
+  .vs-onb__options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  /* Fourteen nodes in a phone-width rail is a smear, not a signal. */
+  .vs-auth__runway {
+    display: none;
+  }
+
+  .vs-auth__stats {
+    flex-wrap: wrap;
+    gap: var(--s-4) var(--s-5);
+  }
+
+  .vs-auth__card {
+    padding: var(--s-5);
+  }
+
+  .vs-auth__actions,
+  .vs-onb__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

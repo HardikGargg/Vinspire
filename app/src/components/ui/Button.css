@@ -1,0 +1,100 @@
+.vs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  padding: 0.6rem 1.1rem;
+  font-family: var(--f-body);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--d-fast) var(--ease),
+    border-color var(--d-fast) var(--ease),
+    color var(--d-fast) var(--ease),
+    transform var(--d-fast) var(--ease);
+}
+
+.vs-btn:disabled,
+.vs-btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.vs-btn:not(:disabled):not([aria-disabled='true']):active {
+  transform: translateY(1px);
+}
+
+/* Size ------------------------------------------------------------------ */
+
+.vs-btn--lg {
+  padding: 0.85rem 1.6rem;
+  font-size: var(--t-base);
+}
+
+.vs-btn--sm {
+  padding: 0.4rem 0.75rem;
+  font-size: var(--t-xs);
+}
+
+/* Tone ------------------------------------------------------------------ */
+
+.vs-btn--primary {
+  background: var(--c-you);
+  color: var(--c-ink);
+}
+
+.vs-btn--primary:not(:disabled):hover {
+  background: var(--c-you-lift);
+}
+
+.vs-btn--ink {
+  background: var(--c-ink);
+  color: var(--c-surface);
+}
+
+.vs-btn--ink:not(:disabled):hover {
+  background: var(--c-ink-2);
+}
+
+.vs-btn--outline {
+  background: transparent;
+  border-color: var(--c-slate-2);
+  color: var(--c-ink);
+}
+
+.vs-btn--outline:not(:disabled):hover {
+  border-color: var(--c-ink);
+  background: var(--c-surface);
+}
+
+.vs-btn--outline-on-ink {
+  background: transparent;
+  border-color: var(--c-ink-3);
+  color: var(--c-surface);
+}
+
+.vs-btn--outline-on-ink:not(:disabled):hover {
+  border-color: var(--c-you);
+  color: var(--c-you);
+}
+
+.vs-btn--quiet {
+  background: transparent;
+  color: var(--c-muted);
+  padding-inline: var(--s-2);
+}
+
+.vs-btn--quiet:not(:disabled):hover {
+  color: var(--c-ink);
+}
+
+.vs-btn--block {
+  width: 100%;
+}

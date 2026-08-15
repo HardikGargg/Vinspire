@@ -1,0 +1,50 @@
+.vs-meter {
+  display: block;
+}
+
+.vs-meter__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-2);
+}
+
+.vs-meter__value {
+  font-family: var(--f-display);
+  font-weight: 750;
+  font-size: var(--t-lg);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.vs-meter__track {
+  position: relative;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--c-slate);
+  overflow: hidden;
+}
+
+.vs-meter__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--r-pill);
+  background: var(--c-you);
+  transform-origin: left center;
+  animation: vs-meter-grow var(--d-slow) var(--ease) both;
+}
+
+.vs-meter--cohort .vs-meter__fill {
+  background: var(--c-cohort);
+}
+
+@keyframes vs-meter-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

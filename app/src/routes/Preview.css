@@ -1,0 +1,251 @@
+.vs-prev__band {
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.vs-prev__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-block: var(--s-5);
+  border-bottom: var(--border-ink);
+}
+
+.vs-prev__hero {
+  padding-block: var(--s-7) var(--s-8);
+}
+
+.vs-prev__title {
+  max-width: 15ch;
+  margin-top: var(--s-4);
+}
+
+.vs-prev__strap {
+  max-width: 54ch;
+  margin-top: var(--s-5);
+  font-size: var(--t-md);
+  line-height: 1.5;
+  color: var(--c-muted-on-ink);
+}
+
+.vs-prev__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-6);
+  margin-top: var(--s-7);
+  padding-top: var(--s-5);
+  border-top: var(--border-ink);
+}
+
+.vs-prev__meta-label {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-muted-on-ink);
+}
+
+.vs-prev__meta-value {
+  display: block;
+  margin-top: var(--s-2);
+  font-family: var(--f-display);
+  font-weight: 650;
+  font-size: var(--t-md);
+  line-height: 1.15;
+}
+
+.vs-prev__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: var(--s-7);
+  padding-block: var(--s-7) var(--s-9);
+}
+
+.vs-prev__section + .vs-prev__section {
+  margin-top: var(--s-7);
+}
+
+.vs-prev__section-title {
+  padding-bottom: var(--s-3);
+  border-bottom: 2px solid var(--c-ink);
+}
+
+/* Outcomes are a set, not a sequence, so they get marks rather than numbers. */
+.vs-prev__outcomes {
+  margin-top: var(--s-5);
+}
+
+.vs-prev__outcome {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: var(--s-3);
+  padding-block: var(--s-4);
+  border-bottom: var(--border);
+  font-size: var(--t-md);
+  line-height: 1.45;
+}
+
+.vs-prev__outcome::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  margin-top: 0.55em;
+  border-radius: 2px;
+  background: var(--c-you);
+}
+
+.vs-prev__runway {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-5);
+}
+
+.vs-prev__week {
+  flex: 1 1 130px;
+  padding: var(--s-3);
+  border: var(--border);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+}
+
+.vs-prev__week-code {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.1em;
+  color: var(--c-you);
+}
+
+.vs-prev__week-title {
+  display: block;
+  margin-top: var(--s-2);
+  font-size: var(--t-xs);
+  line-height: 1.35;
+}
+
+.vs-prev__week-date {
+  display: block;
+  margin-top: var(--s-2);
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  color: var(--c-muted);
+}
+
+/* --- Offer rail --------------------------------------------------------- */
+
+.vs-prev__rail {
+  position: sticky;
+  top: var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.vs-prev__offer {
+  padding: var(--s-5);
+  border: 2px solid var(--c-ink);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+}
+
+.vs-prev__offer-code {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--t-lg);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.vs-prev__offer-list {
+  margin: var(--s-4) 0;
+  border-top: var(--border);
+}
+
+.vs-prev__offer-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-block: var(--s-3);
+  border-bottom: var(--border);
+  font-size: var(--t-sm);
+}
+
+.vs-prev__offer-row dt {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.vs-prev__offer-row dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+}
+
+.vs-prev__note {
+  margin-top: var(--s-3);
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--c-muted);
+  text-align: center;
+}
+
+.vs-prev__people {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+
+.vs-prev__person {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.vs-prev__avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.04em;
+}
+
+.vs-prev__person-name {
+  display: block;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.vs-prev__person-role {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.06em;
+  color: var(--c-muted);
+}
+
+@media (max-width: 1040px) {
+  .vs-prev__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vs-prev__rail {
+    position: static;
+  }
+}

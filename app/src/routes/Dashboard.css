@@ -1,0 +1,370 @@
+.vs-dash__band {
+  background: var(--c-ink);
+  color: var(--c-paper);
+  padding-block: var(--s-6) var(--s-5);
+  overflow: hidden;
+}
+
+.vs-dash__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-bottom: var(--s-6);
+}
+
+.vs-dash__title {
+  max-width: 20ch;
+  margin-top: var(--s-3);
+}
+
+.vs-dash__sub {
+  max-width: 48ch;
+  margin-top: var(--s-3);
+  color: var(--c-muted-on-ink);
+}
+
+.vs-dash__sub b {
+  color: var(--c-paper);
+  font-weight: 600;
+}
+
+.vs-dash__tally {
+  display: flex;
+  gap: var(--s-5);
+  flex-shrink: 0;
+}
+
+.vs-dash__tally-value {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 2.4rem;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.vs-dash__tally-value--you {
+  color: var(--c-you);
+}
+
+.vs-dash__tally-value--cohort {
+  color: var(--c-cohort-lift);
+}
+
+.vs-dash__tally-label {
+  display: block;
+  margin-top: var(--s-2);
+  max-width: 13ch;
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-muted-on-ink);
+}
+
+/* --- Body --------------------------------------------------------------- */
+
+.vs-dash__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: var(--s-5);
+  padding-block: var(--s-6);
+}
+
+.vs-dash__col {
+  display: grid;
+  gap: var(--s-4);
+}
+
+/* --- Focus session ------------------------------------------------------ */
+
+.vs-dash__focus {
+  position: relative;
+  padding: var(--s-6);
+  border: 1px solid var(--c-slate);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  overflow: hidden;
+}
+
+.vs-dash__focus--live {
+  border-color: var(--c-you);
+  box-shadow: inset 0 0 0 1px var(--c-you);
+}
+
+.vs-dash__focus--live::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--c-you);
+}
+
+.vs-dash__focus-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.vs-dash__focus-title {
+  max-width: 24ch;
+  margin-top: var(--s-4);
+}
+
+.vs-dash__focus-summary {
+  max-width: 58ch;
+  margin-top: var(--s-3);
+  color: var(--c-muted);
+}
+
+.vs-dash__focus-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-5);
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: var(--border);
+}
+
+.vs-dash__focus-item dt {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.vs-dash__focus-item dd {
+  margin: var(--s-2) 0 0;
+  font-family: var(--f-mono);
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.vs-dash__focus-item dd.vs-dash__hot {
+  color: var(--c-you);
+  font-weight: 500;
+}
+
+.vs-dash__focus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}
+
+/* --- Work list ---------------------------------------------------------- */
+
+.vs-dash__work {
+  display: grid;
+}
+
+.vs-dash__work-row {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-3);
+  padding-block: var(--s-3);
+  border-top: var(--border);
+  text-decoration: none;
+}
+
+.vs-dash__work-row:first-child {
+  border-top: 0;
+}
+
+.vs-dash__work-code {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.08em;
+  color: var(--c-muted);
+}
+
+.vs-dash__work-title {
+  display: block;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.vs-dash__work-brief {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--t-xs);
+  color: var(--c-muted);
+}
+
+.vs-dash__work-due {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.06em;
+  text-align: right;
+  color: var(--c-muted);
+  white-space: nowrap;
+}
+
+.vs-dash__work-due--soon {
+  color: #9a5b00;
+  font-weight: 500;
+}
+
+/* --- Prerequisites ------------------------------------------------------ */
+
+.vs-dash__prereq {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.vs-dash__prereq-item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: start;
+  padding: var(--s-2);
+  margin-inline: calc(var(--s-2) * -1);
+  border-radius: var(--r-sm);
+  background: none;
+  border: 0;
+  width: calc(100% + var(--s-4));
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--d-fast) var(--ease);
+}
+
+.vs-dash__prereq-item:hover {
+  background: var(--c-paper);
+}
+
+.vs-dash__box {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border: 2px solid var(--c-slate-2);
+  border-radius: var(--r-sm);
+  display: grid;
+  place-items: center;
+  transition:
+    background-color var(--d-fast) var(--ease),
+    border-color var(--d-fast) var(--ease);
+}
+
+.vs-dash__box--on {
+  background: var(--c-good);
+  border-color: var(--c-good);
+}
+
+.vs-dash__box svg {
+  opacity: 0;
+  transition: opacity var(--d-fast) var(--ease);
+}
+
+.vs-dash__box--on svg {
+  opacity: 1;
+}
+
+.vs-dash__prereq-title {
+  display: block;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.vs-dash__prereq-item--done .vs-dash__prereq-title {
+  color: var(--c-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--c-slate-2);
+}
+
+.vs-dash__prereq-detail {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--t-xs);
+  line-height: 1.4;
+  color: var(--c-muted);
+}
+
+/* --- Missing profile fields --------------------------------------------- */
+
+.vs-dash__gaps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+}
+
+/* --- Activity ----------------------------------------------------------- */
+
+.vs-dash__feed {
+  display: grid;
+}
+
+.vs-dash__feed-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: var(--s-3);
+  padding-block: var(--s-3);
+  border-top: var(--border);
+}
+
+.vs-dash__feed-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.vs-dash__feed-avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--c-cohort-wash);
+  color: var(--c-cohort);
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+}
+
+.vs-dash__feed-text {
+  font-size: var(--t-xs);
+  line-height: 1.45;
+  color: var(--c-muted);
+}
+
+.vs-dash__feed-text b {
+  color: var(--c-ink);
+  font-weight: 600;
+}
+
+.vs-dash__feed-when {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.06em;
+  color: var(--c-slate-2);
+}
+
+@media (max-width: 1040px) {
+  .vs-dash__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .vs-dash__focus {
+    padding: var(--s-5);
+  }
+
+  .vs-dash__tally {
+    gap: var(--s-4);
+  }
+
+  .vs-dash__tally-value {
+    font-size: 1.9rem;
+  }
+}

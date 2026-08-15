@@ -1,0 +1,105 @@
+/* Header, filter, and empty-state furniture shared by the inner pages. */
+
+.vs-page__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-block: var(--s-7) var(--s-5);
+  border-bottom: 2px solid var(--c-ink);
+}
+
+.vs-page__title {
+  max-width: 20ch;
+  margin-top: var(--s-3);
+}
+
+.vs-page__sub {
+  max-width: 52ch;
+  margin-top: var(--s-3);
+  color: var(--c-muted);
+}
+
+.vs-page__counts {
+  display: flex;
+  gap: var(--s-5);
+  flex-shrink: 0;
+}
+
+.vs-page__count-value {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.vs-page__count-label {
+  display: block;
+  margin-top: var(--s-2);
+  max-width: 12ch;
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.vs-page__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  padding-block: var(--s-4);
+}
+
+.vs-page__section {
+  padding-bottom: var(--s-7);
+}
+
+.vs-page__section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-block: var(--s-6) var(--s-3);
+  border-bottom: 2px solid var(--c-ink);
+}
+
+.vs-filter {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--c-slate);
+  border-radius: var(--r-pill);
+  background: transparent;
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--d-fast) var(--ease),
+    border-color var(--d-fast) var(--ease),
+    color var(--d-fast) var(--ease);
+}
+
+.vs-filter:hover {
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+}
+
+.vs-filter--on {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.vs-empty {
+  padding: var(--s-7) 0;
+  text-align: center;
+  color: var(--c-muted);
+}
